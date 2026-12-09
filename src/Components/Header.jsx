@@ -22,9 +22,9 @@ export default function Header() {
     <header className="sticky top-0 z-30 bg-white/95 shadow-sm backdrop-blur">
       <div className="mx-auto flex max-w-6xl items-center justify-between px-5 py-3">
         <Link to="/" className="flex items-center gap-3" onClick={() => setOpen(false)}>
-          <span className="grid h-10 w-10 place-items-center rounded-full bg-teal-deep font-display text-lg text-marigold">
+          {/* <span className="grid h-10 w-10 place-items-center rounded-full bg-teal-deep font-display text-lg text-marigold">
             ॐ
-          </span>
+          </span> */}
           <span className="font-display text-xl leading-tight text-teal-deep">
             Guru Vasishta Academy
           </span>

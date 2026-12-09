@@ -1,6 +1,5 @@
 import { Link } from "react-router-dom";
 
-/* ---------- sample content: replace with your real details ---------- */
 const stats = [
   ["1–12", "Classes taught"],
   ["25", "Students per class (max)"],
@@ -123,7 +122,7 @@ export default function Home() {
             helps every student find their own path.
           </p>
           <div className="mt-9 flex flex-wrap gap-4">
-            <Link to="/contact" className="rounded bg-marigold px-7 py-3 font-semibold text-ink shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-amber-400">
+              <Link to="/contact" className="rounded bg-marigold px-7 py-3 font-semibold text-ink! no-underline! shadow-lg shadow-black/20 transition hover:-translate-y-0.5 hover:bg-amber-400">
               Apply for admission
             </Link>
             <Link to="/academic" className="rounded border border-white/40 px-7 py-3 font-semibold text-white transition hover:bg-white/10">
@@ -175,26 +174,25 @@ export default function Home() {
           </div>
           <div className="md:col-span-3">
             <SectionTitle eyebrow="Leadership">A word from the Principal</SectionTitle>
-            {/* <p className="relative mt-6 pl-12 font-display text-xl leading-relaxed text-teal-deep">
+            <p className="relative mt-6 pl-12 font-display text-xl leading-relaxed text-teal-deep">
               <span className="absolute left-0 top-[-0.4em] text-7xl leading-none text-marigold">“</span>
               A school should be a place where a child is both challenged and cared for.
-            </p> */}
-            {/* <p className="mt-5 leading-relaxed text-ink/80">
+            </p>
+            <p className="mt-5 leading-relaxed text-ink/80">
               Our teachers hold high standards, and they also listen. We measure our
               success by the confidence and character our students carry out of the
               gate, as much as by their marks.
-            </p> */}
-            {/* <p className="mt-5 font-semibold text-teal-deep">The Principal, Guru Vasishta Academy</p> */}
+            </p>
+            <p className="mt-5 font-semibold text-teal-deep">The Principal, Guru Vasishta Academy</p>
           </div>
         </div>
       </section>
 
       {/* ===== Programmes ===== */}
-      {/* <section className="bg-[#fbf1da]">
+      <section className="bg-[#fbf1da]">
         <div className="mx-auto max-w-6xl px-5 py-20">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <SectionTitle eyebrow="Classes 1 to 12">Our programmes</SectionTitle>
-            <Link to="/academic" className={textLink}>All programme details</Link>
           </div>
           <div className="mt-10 grid gap-6 sm:grid-cols-2 lg:grid-cols-4">
             {stages.map((s, i) => (
@@ -209,10 +207,10 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section> */}
+      </section>
 
       {/* ===== Values ribbon ===== */}
-      {/* <section className="bg-marigold text-ink">
+      <section className="bg-marigold text-ink">
         <div className="mx-auto flex max-w-6xl flex-wrap items-center justify-center gap-x-8 gap-y-2 px-5 py-6 font-display text-2xl">
           {values.map((v, i) => (
             <span key={v} className="flex items-center gap-8">
@@ -221,10 +219,10 @@ export default function Home() {
             </span>
           ))}
         </div>
-      </section> */}
+      </section>
 
       {/* ===== Campus gallery: tilted photo frames ===== */}
-      {/* <section className="overflow-hidden">
+      <section className="overflow-hidden">
         <div className="mx-auto max-w-6xl px-5 py-20">
           <SectionTitle eyebrow="Gallery" center>Life on campus</SectionTitle>
           <div className="mt-14 grid grid-cols-2 gap-x-5 gap-y-10 md:grid-cols-3">
@@ -241,10 +239,10 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section> */}
+      </section>
 
       {/* ===== Admission steps ===== */}
-      {/* <section className="bg-teal-soft">
+      <section className="bg-teal-soft">
         <div className="mx-auto max-w-6xl px-5 py-20">
           <SectionTitle eyebrow="Joining us">How admission works</SectionTitle>
           <ol className="relative mt-12 grid gap-6 md:grid-cols-4">
@@ -258,10 +256,10 @@ export default function Home() {
             ))}
           </ol>
         </div>
-      </section> */}
+      </section>
 
       {/* ===== Voices ===== */}
-      {/* <section className="relative overflow-hidden bg-teal-deep">
+      <section className="relative overflow-hidden bg-teal-deep">
         <Mandala className="pointer-events-none absolute -right-32 -top-32 h-[28rem] w-[28rem] text-marigold/15" />
         <div className="relative mx-auto max-w-6xl px-5 py-20">
           <SectionTitle eyebrow="Kind words" light>What parents and students say</SectionTitle>
@@ -275,14 +273,13 @@ export default function Home() {
             ))}
           </div>
         </div>
-      </section> */}
+      </section>
 
       {/* ===== Upcoming events ===== */}
-      {/* <section className="bg-white">
+      <section className="bg-white">
         <div className="mx-auto max-w-6xl px-5 py-20">
           <div className="flex flex-wrap items-end justify-between gap-3">
             <SectionTitle eyebrow="Calendar">Coming up</SectionTitle>
-            <Link to="/events" className={textLink}>All events</Link>
           </div>
           <ul className="mt-10 grid gap-6 md:grid-cols-3">
             {news.map((e) => (
@@ -299,16 +296,16 @@ export default function Home() {
             ))}
           </ul>
         </div>
-      </section> */}
+      </section>
 
       {/* ===== Final banner ===== */}
-      {/* <section className="relative overflow-hidden bg-marigold">
+      <section className="relative overflow-hidden bg-marigold">
         <Mandala className="pointer-events-none absolute -right-20 -top-20 h-80 w-80 text-ink/10" />
         <Mandala className="pointer-events-none absolute -bottom-24 -left-16 h-64 w-64 text-ink/10" />
         <div className="relative mx-auto max-w-4xl px-5 py-14 text-center">
           <h2 className="text-2xl text-ink md:text-3xl">Admissions are open. Visit the campus and meet our teachers.</h2>
         </div>
-      </section> */}
+      </section>
     </>
   );
 }

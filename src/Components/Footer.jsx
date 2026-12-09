@@ -13,10 +13,10 @@ export default function Footer() {
         </div>
         <div>
           <h3 className="text-lg text-white">Pages</h3>
-          <ul className="mt-3 space-y-2 text-sm text-marigold">
+          <ul className="mt-3 space-y-2 text-sm">
             {["/", "/about", "/academic", "/events", "/contact"].map((p) => (
               <li key={p}>
-                <Link className="text-marigold hover:text-marigold" to={p}>
+                <Link className="text-white/80! no-underline! hover:text-marigold!" to={p}>
                   {p === "/" ? "Home" : p.slice(1).replace(/^./, (c) => c.toUpperCase())}
                 </Link>
               </li>
@@ -26,7 +26,7 @@ export default function Footer() {
         <div>
           <h3 className="text-lg text-white">Visit us</h3>
           <address className="mt-3 text-sm not-italic leading-relaxed">
-             Begur Hubili, Begur Post, 75/3, Vittasandra Main Rd, Vittasandra, Karnataka 560114
+            Begur Hubili, Begur Post, 75/3, Vittasandra Main Rd, Vittasandra, Karnataka 560114
           </address>
         </div>
       </div>
