@@ -6,6 +6,8 @@ import Home from "./Pages/Home";
 import About from "./Pages/About";
 import Academic from "./Pages/Academics";
 import Events from "./Pages/Events";
+import Gallery from "./Pages/Gallery";
+import Contact from "./Pages/Contact";
 
 
 function ScrollToTop() {
@@ -25,6 +27,8 @@ export default function App() {
           <Route path="/about" element={<About />} />
           <Route path="/academic" element={<Academic />} />
           <Route path="/events" element={<Events />} />
+          <Route path="/gallery" element={<Gallery />} />
+          <Route path="/contact" element={<Contact />} />
 
 
           
