@@ -43,12 +43,12 @@ const voices = [
 
 /* Direct image URLs. Better: save photos in public/images and use "/images/classroom.jpg" */
 const gallery = [
-  { alt: "Classroom", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTPiS3KonLn0MihrcJHOPF_epFtBwD4upzxB9p2b8MI3g&s=10" },
-  { alt: "Library", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT8Cp3wmLXBY0UbW-nUDAN0v1cApYBNxqxE7ztyqeh7NW09wzq2RYqGO77p&s=10" },
-  { alt: "Sports ground", src: "https://www.theheadteacher.com/uploads/article/pic%28a%29_iStock-181045564.jpg" },
-  { alt: "Science lab", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcStltNLg-bQKQvjaMHFiKAOKK3ndW7v2h9VqFsLPIzwcg&s=10" },
-  { alt: "Art room", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSIKF8pZjelhRPpQxvaBaDJ9Dvcm5vSiXvjJ_MItzk3TQ&s=10" },
-  { alt: "Assembly", src: "https://www.zebarschool.com/wp-content/uploads/2019/09/IMG_9057.jpg" },
+  { alt: "Classroom", src: "https://www.guruvasishta.in/images/education/gl-007.jpg" },
+  { alt: "Library", src: "https://www.guruvasishta.in/images/education/gl-0091.jpg" },
+  { alt: "Sports ground", src: "https://www.guruvasishta.in/images/education/gl-0012.jpg" },
+  { alt: "Science lab", src: "https://www.guruvasishta.in/images/education/gl-0010.jpg" },
+  { alt: "Art room", src: "https://www.guruvasishta.in/images/education/gl-008.jpg" },
+  { alt: "Assembly", src: "https://www.guruvasishta.in/images/education/gl-0011.jpg" },
 ];
 // Tailwind needs full class names, so the tilts are written out here
 const tilts = ["-rotate-3", "rotate-2", "rotate-3", "-rotate-2", "rotate-2", "-rotate-3"];
@@ -234,7 +234,6 @@ export default function Home() {
                 <div className="aspect-[4/3] overflow-hidden bg-teal-deep">
                   <img src={g.src} alt={g.alt} loading="lazy" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
                 </div>
-                <figcaption className="mt-3 text-center font-display text-lg text-teal-deep">{g.alt}</figcaption>
               </figure>
             ))}
           </div>

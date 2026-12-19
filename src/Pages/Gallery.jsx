@@ -1,29 +1,23 @@
 import { useEffect, useState } from "react";
-import { Link } from "react-router-dom";
 
-/* ---------- add your photos here ----------
-   src: a direct image URL, or a file in public/images (e.g. "/images/library.jpg").
-   Leave src empty to show a placeholder tile. */
-const categories = ["All", "Campus", "Events", "Sports", "Classroom"];
-
+/* ---------- add your photos here: just the image URLs ----------
+   A URL from a website, or a file in public/images (e.g. "/images/library.jpg"). */
 const photos = [
-  { alt: "School building", cat: "Campus", src: "https://t4.ftcdn.net/jpg/15/12/04/11/360_F_1512041110_c0NFJDcHLmUJiwfDowzcKUgsPALmbjdD.jpg" },
-  { alt: "Annual Day performance", cat: "Events", src: "https://img.magnific.com/free-vector/silhouettes-people-dancing-confetti-background_1048-6420.jpg?semt=ais_hybrid&w=740&q=80" },
-  { alt: "Football match", cat: "Sports", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcTsLgg6YqscNNv-b74xb2vuGB-Q9rfU-Oyn1od-72TVcD5WwwfmMiwpV3I&s=10" },
-  { alt: "Science lab session", cat: "Classroom", src: "https://thumbs.dreamstime.com/b/girl-student-scientist-mixing-colored-liquids-chemistry-material-school-science-lab-little-girl-researcher-learning-244414103.jpg" },
-  { alt: "Library reading hour", cat: "Campus", src: "https://www.genesisglobalschool.edu.in/cbse/wp-content/uploads/sites/2/2025/01/Library-scaled.jpg" },
-  { alt: "Republic Day parade", cat: "Events", src: "https://images.assettype.com/nationalherald/2022-01/1d7c2122-4f85-4a57-a018-24a3f20e158d/Memories_of_Republic_Day_Laddus__school_competitions__jhankis.jpg" },
-  { alt: "Athletics meet", cat: "Sports", src: "https://static.vecteezy.com/system/resources/thumbnails/084/637/261/small/two-active-young-boys-running-fast-on-a-red-outdoor-athletic-track-photo.jpg" },
-  { alt: "Art class", cat: "Classroom", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQd2MIqQvIxz9EV9-9IDQvcXoajM8HudfOCU8e5tRyZZg&s=10" },
-  { alt: "Morning assembly", cat: "Campus", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcQyMIJdsfbiaemvwEMzNthtsGAfPHLKYqPI4liLeOdWiw&s=10" },
-  { alt: "Science exhibition", cat: "Events", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSqFBOkliO5iy2MW_kcnGcHCq-_Y1n9FpmxWp8CwsrXA9vzh7M0p3RFLGA&s=10" },
-  { alt: "Yoga session", cat: "Sports", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcSISZSHYYYKsy-qx3Xdjet7qc97o0qcfS3U5XIO5sdXwg&s=10" },
-  { alt: "Computer lab", cat: "Classroom", src: "https://encrypted-tbn0.gstatic.com/images?q=tbn:ANd9GcT_2roR_ERBpg5N_aqFhMg7HdrFq2QV6U4s-nQbQfR79rFEpY_lFSEo-s72&s=10" },
+  "https://www.guruvasishta.in/images/education/gl-0091.jpg",
+  "https://www.guruvasishta.in/images/education/gl-007.jpg",
+  "https://www.guruvasishta.in/images/education/gl-0010.jpg",
+  "https://www.guruvasishta.in/images/education/gl-0012.jpg",
+  "https://www.guruvasishta.in/images/education/gl-0013.jpg",
+  "https://www.guruvasishta.in/images/education/gl-0011.jpg",
+  "https://www.guruvasishta.in/images/education/gl-009.jpg",
+  "https://www.guruvasishta.in/images/education/gl-005.jpg",
+  "https://www.guruvasishta.in/images/gallery/gl-002.jpg",
+  "https://www.guruvasishta.in/images/gallery/gl-004.jpg",
+  "https://www.guruvasishta.in/images/gallery/gl-003.jpg",
+  "https://www.guruvasishta.in/images/education/gl-008.jpg",
 ];
-// Varying heights give the grid a collage look
-const heights = ["aspect-[4/5]", "aspect-square", "aspect-[4/3]", "aspect-[3/4]"];
 
-/* ---------- decorations (kept in this file) ---------- */
+/* ---------- decoration (kept in this file) ---------- */
 function Mandala({ className = "" }) {
   const petals = Array.from({ length: 12 });
   return (
@@ -42,54 +36,29 @@ function Mandala({ className = "" }) {
   );
 }
 
-function SectionTitle({ eyebrow, children, light = false, center = false }) {
-  return (
-    <div className={center ? "text-center" : ""}>
-      <p className={`text-sm font-semibold uppercase tracking-[0.2em] ${light ? "text-marigold" : "text-[#9a6400]"}`}>{eyebrow}</p>
-      <h2 className={`mt-2 text-3xl md:text-4xl ${light ? "text-white" : "text-teal-deep"}`}>{children}</h2>
-      <div className={`mt-4 flex items-center gap-3 ${center ? "justify-center" : ""}`}>
-        <span className="h-px w-12 bg-marigold" />
-        <Mandala className="h-6 w-6 text-marigold" />
-        <span className="h-px w-12 bg-marigold" />
-      </div>
-    </div>
-  );
-}
-
-
-function Tile({ photo, className = "" }) {
+/* Shows the whole photo at its natural shape (nothing is cropped) */
+function Photo({ src, className = "" }) {
   const [failed, setFailed] = useState(false);
-  if (photo.src && !failed) {
+  if (failed) {
     return (
-      <img
-        src={photo.src}
-        alt={photo.alt}
-        loading="lazy"
-        referrerPolicy="no-referrer"
-        onError={() => setFailed(true)}
-        className={`h-full w-full object-cover ${className}`}
-      />
+      <div className="relative grid aspect-[4/3] w-full place-items-center bg-teal-deep">
+        <Mandala className="absolute h-3/4 w-3/4 text-marigold/20" />
+      </div>
     );
   }
   return (
-    <div className="relative grid h-full w-full place-items-center bg-teal-deep">
-      <Mandala className="absolute h-3/4 w-3/4 text-marigold/20" />
-      <span className="relative px-3 text-center font-display text-white">{photo.alt}</span>
-    </div>
+    <img src={src} alt="Guru Vasishta Academy" loading="lazy" referrerPolicy="no-referrer" onError={() => setFailed(true)} className={className} />
   );
 }
 
 export default function Gallery() {
-  const [filter, setFilter] = useState("All");
-  const [current, setCurrent] = useState(null); // index in the filtered list, or null
-
-  const shown = filter === "All" ? photos : photos.filter((p) => p.cat === filter);
+  const [current, setCurrent] = useState(null); // index of the open photo, or null
 
   const close = () => setCurrent(null);
-  const next = () => setCurrent((c) => (c + 1) % shown.length);
-  const prev = () => setCurrent((c) => (c - 1 + shown.length) % shown.length);
+  const next = () => setCurrent((c) => (c + 1) % photos.length);
+  const prev = () => setCurrent((c) => (c - 1 + photos.length) % photos.length);
 
-  // Keyboard: Esc closes, arrows move
+  // Keyboard: Esc closes, arrows move. Page scroll is locked while open.
   useEffect(() => {
     if (current === null) return;
     const onKey = (e) => {
@@ -98,7 +67,11 @@ export default function Gallery() {
       if (e.key === "ArrowLeft") prev();
     };
     window.addEventListener("keydown", onKey);
-    return () => window.removeEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      window.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
   });
 
   return (
@@ -114,72 +87,71 @@ export default function Gallery() {
         </div>
       </section>
 
-      {/* ===== Filters and grid ===== */}
-      <section className="mx-auto max-w-6xl px-5 py-16">
-        <div className="flex flex-wrap gap-3">
-          {categories.map((c) => (
-            <button
-              key={c}
-              onClick={() => { setFilter(c); setCurrent(null); }}
-              aria-pressed={filter === c}
-              className={`rounded-full border px-5 py-2 font-semibold transition ${
-                filter === c
-                  ? "border-teal-deep bg-teal-deep text-white"
-                  : "border-teal-deep/30 bg-white text-teal-deep hover:border-marigold"
-              }`}
-            >
-              {c}
-            </button>
-          ))}
-        </div>
-
-        <div className="mt-10 columns-2 gap-4 md:columns-3 lg:columns-4">
-          {shown.map((p, i) => (
-            <button
-              key={p.alt}
-              onClick={() => setCurrent(i)}
-              className={`group relative mb-4 block w-full break-inside-avoid overflow-hidden bg-teal-deep shadow-sm ${heights[i % heights.length]}`}
-              aria-label={`Open photo: ${p.alt}`}
-            >
-              <Tile photo={p} className="transition duration-500 group-hover:scale-105" />
-              <span className="absolute inset-x-0 bottom-0 translate-y-full bg-gradient-to-t from-black/75 to-transparent px-3 pb-3 pt-8 text-left text-sm text-white transition group-hover:translate-y-0">
-                {p.alt}
-              </span>
-            </button>
-          ))}
+      {/* ===== Photo wall: straight white frames, staggered columns, full photos ===== */}
+      <section className="overflow-hidden bg-teal-soft">
+        <div className="mx-auto max-w-6xl px-5 py-20">
+          <div className="grid grid-cols-2 items-start gap-x-6 gap-y-10 md:grid-cols-3 md:gap-x-8">
+            {photos.map((src, i) => (
+              <div
+                key={src}
+                className="group relative even:mt-8 md:even:mt-0 md:[&:nth-child(3n+2)]:mt-14"
+              >
+                {/* marigold corner behind the frame, alternating sides */}
+                <span
+                  className={`absolute h-2/3 w-2/3 bg-marigold transition-transform duration-300 ${
+                    i % 2 === 0
+                      ? "-bottom-3 -right-3 group-hover:translate-x-1 group-hover:translate-y-1"
+                      : "-left-3 -top-3 group-hover:-translate-x-1 group-hover:-translate-y-1"
+                  }`}
+                  aria-hidden="true"
+                />
+                <button
+                  onClick={() => setCurrent(i)}
+                  aria-label={`Open photo ${i + 1}`}
+                  className="relative block w-full cursor-zoom-in bg-white p-2 shadow-lg shadow-teal-deep/15 transition duration-300 group-hover:-translate-y-1 md:p-3"
+                >
+                  <Photo src={src} className="block h-auto w-full" />
+                </button>
+              </div>
+            ))}
+          </div>
         </div>
       </section>
 
-      {/* ===== Lightbox ===== */}
-      {current !== null && shown[current] && (
-        <div
-          className="fixed inset-0 z-50 flex items-center justify-center bg-black/90 p-4"
-          role="dialog"
-          aria-modal="true"
-          aria-label={shown[current].alt}
-          onClick={close}
-        >
-          <button onClick={close} aria-label="Close" className="absolute right-4 top-4 rounded-full bg-white/10 p-3 text-white hover:bg-white/20">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
-          </button>
-          <button onClick={(e) => { e.stopPropagation(); prev(); }} aria-label="Previous photo" className="absolute left-2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:left-6">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M15 5l-7 7 7 7" /></svg>
-          </button>
-          <figure className="max-h-full w-full max-w-4xl" onClick={(e) => e.stopPropagation()}>
-            <div className="mx-auto aspect-[4/3] max-h-[75vh] w-full overflow-hidden bg-teal-deep">
-              <Tile photo={shown[current]} className="!object-contain" />
-            </div>
-            <figcaption className="mt-3 text-center text-white">
-              {shown[current].alt} <span className="text-white/50">· {current + 1} of {shown.length}</span>
-            </figcaption>
-          </figure>
-          <button onClick={(e) => { e.stopPropagation(); next(); }} aria-label="Next photo" className="absolute right-2 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:right-6">
-            <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M9 5l7 7-7 7" /></svg>
-          </button>
+      {/* ===== Lightbox: full photo plus thumbnail strip ===== */}
+      {current !== null && (
+        <div className="fixed inset-0 z-50 flex flex-col bg-black/95" role="dialog" aria-modal="true" aria-label={`Photo ${current + 1} of ${photos.length}`}>
+          <div className="flex items-center justify-between px-4 py-3 text-white">
+            <span className="text-sm text-white/70">{current + 1} / {photos.length}</span>
+            <button onClick={close} aria-label="Close" className="rounded-full bg-white/10 p-2.5 hover:bg-white/20">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M5 5l14 14M19 5L5 19" /></svg>
+            </button>
+          </div>
+
+          <div className="relative flex min-h-0 flex-1 items-center justify-center px-2 md:px-16" onClick={close}>
+            <button onClick={(e) => { e.stopPropagation(); prev(); }} aria-label="Previous photo" className="absolute left-2 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:left-5">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M15 5l-7 7 7 7" /></svg>
+            </button>
+            <Photo key={photos[current]} src={photos[current]} className="max-h-full max-w-full object-contain" />
+            <button onClick={(e) => { e.stopPropagation(); next(); }} aria-label="Next photo" className="absolute right-2 z-10 rounded-full bg-white/10 p-3 text-white hover:bg-white/20 md:right-5">
+              <svg width="22" height="22" viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="2" strokeLinecap="round"><path d="M9 5l7 7-7 7" /></svg>
+            </button>
+          </div>
+
+          <div className="flex gap-2 overflow-x-auto px-4 py-3">
+            {photos.map((src, i) => (
+              <button
+                key={src}
+                onClick={() => setCurrent(i)}
+                aria-label={`Show photo ${i + 1}`}
+                className={`h-16 w-24 shrink-0 overflow-hidden border-2 transition ${i === current ? "border-marigold" : "border-transparent opacity-60 hover:opacity-100"}`}
+              >
+                <img src={src} alt="" referrerPolicy="no-referrer" className="h-full w-full object-cover" />
+              </button>
+            ))}
+          </div>
         </div>
       )}
-
-      
     </>
   );
 }
